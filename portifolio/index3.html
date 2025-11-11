@@ -1,0 +1,628 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Portfólio Dahora</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --marrom-escuro: #3E2723;
+            --marrom-medio: #5D4037;
+            --marrom-claro: #8D6E63;
+            --marrom-muito-claro: #D7CCC8;
+            --branco: #FAFAFA;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--branco);
+            color: var(--marrom-escuro);
+            line-height: 1.6;
+        }
+
+      
+        header {
+            background-color: var(--marrom-escuro);
+            color: var(--branco);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--marrom-muito-claro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--marrom-escuro);
+            margin-right: 10px;
+            transition: all 0.5s;
+        }
+        .logo-img:hover{
+            background-color: var(--marrom-escuro);
+            color: black;
+            transform: translateY(-3px);
+            font-size: 150%;
+            color: #f5e50a;
+            font-weight: bold;
+            
+            
+
+        }
+
+        .logo-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--branco);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--marrom-muito-claro);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--marrom-muito-claro);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Seções */
+        section {
+            padding: 4rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: 2rem;
+            color: var(--marrom-medio);
+            position: relative;
+            
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--marrom-claro);
+        }
+
+        /* Perfil */
+        .profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .profile-img {
+            width: 250px;
+            height: 250px;
+            border-radius: 10%;
+            object-fit: cover;
+            border: 5px solid var(--marrom-claro);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.7s;
+        }
+        .profile-img:hover{
+            transform: translateY(-10px);
+           
+        }
+
+        .profile-text h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--marrom-escuro);
+            align-items: center;
+        }
+
+        .profile-text p {
+            font-size: 1.2rem;
+            color: var(--marrom-medio);
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: var(--marrom-medio);
+            color: var(--branco);
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.5s;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .social-link:hover {
+            background-color: rgba(255, 253, 253, 0.806);
+            color: #3E2723;
+            transform: translateY(-3px);
+            
+        }
+
+        
+        .content-box {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            border-left: 4px solid var(--marrom-claro);
+        }
+
+        .content-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .content-box h3 {
+            color: var(--marrom-medio);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+       
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 1rem;
+            transition: all 0.3s ;
+        }
+
+        .skill-item:hover{
+            transform: translateY(-7px);
+
+        }
+
+        .skill-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--marrom-muito-claro);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            flex-shrink: 0;
+            color: var(--marrom-escuro);
+            font-size: 1.5rem;
+        }
+
+        .skill-text {
+            flex-grow: 1;
+        }
+
+        .skill-text h4 {
+            margin-bottom: 0.3rem;
+            color: var(--marrom-medio);
+        }
+
+
+        .experience-item {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--marrom-muito-claro);
+        }
+
+        .experience-item:last-child {
+            border-bottom: none;
+        }
+
+        .experience-item h4 {
+            color: var(--marrom-medio);
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-date {
+            color: var(--marrom-claro);
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        
+        .contact {
+            background-color: var(--marrom-medio);
+            color: var(--branco);
+            text-align: center;
+            padding: 4rem 1rem;
+        }
+
+        .contact .section-title {
+            color: var(--branco);
+        }
+
+        .contact .section-title::after {
+            background-color: var(--marrom-muito-claro);
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background-color: var(--marrom-escuro);
+            color: var(--branco);
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.5rem;
+        }
+
+        .contact-link:hover {
+            background-color: var(--marrom-claro);
+            transform: scale(1.1);
+        }
+
+        .email-contact {
+            margin-top: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .email-contact a {
+            color: var(--marrom-muito-claro);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .email-contact a:hover {
+            color: var(--branco);
+            text-decoration: underline;
+        }
+
+
+        footer {
+            background-color: var(--marrom-escuro);
+            color: var(--marrom-muito-claro);
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+
+        
+        @media (min-width: 768px) {
+            .profile {
+                flex-direction: row;
+                text-align: center;
+                align-items: center;
+            }
+
+            .profile-img {
+                margin-right: 2rem;
+                margin-bottom: 0;
+                align-items: center;
+            }
+
+            .skill-item {
+                width: calc(50% - 1rem);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background-color: var(--marrom-escuro);
+                width: 100%;
+                text-align: center;
+                padding: 1rem 0;
+                transition: right 0.3s;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links a {
+                padding: 0.8rem 0;
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-img"> <i class="fas fa-thumbs-up"></i> </div>
+               
+                <div class="logo-text">Oxalaia Quilombensis </div>
+            </div>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav class="nav-links" id="navLinks">
+                <a href="#inicio">Início</a>
+                <a href="#habilidades">Habilidades</a>
+                <a href="#contato">Contate-me</a>
+            </nav>
+        </div>
+    </header>
+
+    
+    <main>
+       
+        <section id="inicio">
+            <div class="profile fade-in">
+                <img src="mim.jpeg" alt="Foto de Perfil" class="profile-img">
+                <div class="profile-text">
+                    <h1>Olá, eu sou João Pedro</h1>
+                    <p>Estudante de TI na FAP</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/joao.pedrito.guerra/?next=%2F" class="social-link" target="_blank" id="insta">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://github.com/joaopedro2010" class="social-link" target="_blank">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://wa.me/5542920007122" class="social-link" target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="sobre">
+            <h2 class="section-title">Sobre Mim</h2>
+            <div class="content-box fade-in">
+                <p>Sou um estudante da FAP apaixonado por criar. Com mais de 9 meses de experiência, trabalho com tecnologias modernas como HTML, CSS, JavaScript e TypeScript.</p>
+                <p>Meu objetivo é viver de tecnologia, mas também levar uma boa experiencia a todos os usuarios dos meus futuros sites. Acredito que o design e a tecnologia devem trabalhar juntos para resolver qualquer problema real.</p>
+                <p>Quando não estou ocupado, gosto de treinar diversos esportes e tentar socializar, participar de eventos e explorar todas as novas possibilidades que possam melhorar meu fluxo de trabalho.</p>
+            </div>
+        </section>
+
+       
+        <section id="habilidades">
+            <h2 class="section-title">Habilidades</h2>
+            <div class="skills-container">
+                <div class="skill-item fade-in">
+                    <div class="skill-icon">
+                        <i class="fab fa-html5"></i>
+                    </div>
+                    <div class="skill-text">
+                        <h4>HTML</h4>
+                        <p>Tenho conhecimentos basicos sobre HTML.</p>
+                    </div>
+                </div>
+                <div class="skill-item fade-in">
+                    <div class="skill-icon">
+                        <i class="fab fa-css3-alt"></i>
+                    </div>
+                    <div class="skill-text">
+                        <h4>CSS</h4>
+                        <p>Tenho conhecimentos basicos sobre CSS.</p>
+                    </div>
+                </div>
+                <div class="skill-item fade-in">
+                    <div class="skill-icon">
+                        <i class="fab fa-js"></i>
+                    </div>
+                    <div class="skill-text">
+                        <h4>JavaScript</h4>
+                        <p>Tenho conhecimentos basicos sobre JavaScript.</p>
+                    </div>
+                
+            </div>
+        </section>
+
+        
+        <section id="habilidades-secundarias">
+            <h2 class="section-title">Habilidades Secundárias</h2>
+            <div class="skills-container">
+                <div class="skill-item fade-in">
+                    <div class="skill-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <div class="skill-text">
+                        <h4>Espanhol</h4>
+                        <p>Falo espanhol fluentemente.</p>
+                    </div>
+                </div>
+                <div class="skill-item fade-in">
+                    <div class="skill-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="skill-text">
+                        <h4>Conexões</h4>
+                        <p>Trabalho em equipe e comunicativo.</p>
+                    </div>
+                </div>
+                <div class="skill-item fade-in">
+                    <div class="skill-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <div class="skill-text">
+                        <h4>Design </h4>
+                        <p>Criação de designs criativos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+       
+        <section id="experiencias">
+            <h2 class="section-title">Experiências</h2>
+            <div class="content-box fade-in">
+                <div class="experience-item">
+                    <h4>Menino TI da minha casa</h4>
+                    <div class="experience-date">2019 - 2025</div>
+                    <p>Ajudo toda a minha familia com problemas relacionados a tecnologia, como arrumar tomadas, arrumar o PC e expoprtar documentos para minha mãe</p>
+                </div>
+                <div class="experience-item">
+                    <h4>Estudante de TI na FAP</h4>
+                    <div class="experience-date">Fevereiro 2025 - Desembro 2027</div>
+                    <p>Com meu incrivel professor Alan, eu aprendi muito sobre o HTML e CSS.</p>
+                </div>
+                <div class="experience-item">
+                    <h4>Mestre em interfaces</h4>
+                    <div class="experience-date">Agosto 2025 - Novembro 2025</div>
+                    <p>Fiz muitas interfaces de sites, como esse portifólio, e um outros trabalhos que me resderam muita experiencia</p>            
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="contato" class="contact">
+            <h2 class="section-title">Contate-me</h2>
+            <div class="contact-links">
+                <a href="https://www.instagram.com/joao.pedrito.guerra/?next=%2F" class="contact-link" target="_blank">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://github.com/joaopedro2010" class="contact-link" target="_blank">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://wa.me/5542920007122" class="contact-link" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+            <div class="email-contact">
+                <p>Ou envie um e-mail para: <a href="mailto:joaopedro.gyerra@gmail.com">joaopedro.gyerra@gmail.com</a></p>
+            </div>
+        </section>
+    </main>
+
+  
+    <footer>
+        <p>&copy; 2023 Meu Portfólio. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+       
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+       
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.content-box, .skill-item').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
